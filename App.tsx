@@ -1,19 +1,10 @@
+import { StripeTerminalProvider } from '@stripe/stripe-terminal-react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { Provider } from 'react-redux';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
-import { NavigationContainer } from '@react-navigation/native';
-import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { StripeTerminalProvider } from '@stripe/stripe-terminal-react-native';
-import { store } from './src/redux/store';
-import navigationRef from './src/hooks/navigationRef';
-import { STACK_NAVIGATOR } from './src/constants/route';
-import { AppStackParamList } from './src/types/navigation';
 import ShoppingCartScreen from './src/screen/ShoppingCart/ShoppingCartScreen';
-import PaymentCompletedScreen from './src/screen/PaymentCompleted/PaymentCompletedScreen';
 
 // Create stack
-const Stack = createNativeStackNavigator<AppStackParamList>();
 
 // Stripe connection token memory store
 let lastConnectionToken: string | null = null;
@@ -33,43 +24,31 @@ const tokenProvider = async (): Promise<string> => {
   );
 
   if (!lastConnectionToken) {
-    throw new Error('Stripe Terminal connection token not set. Start a transaction first.');
+    throw new Error(
+      'Stripe Terminal connection token not set. Start a transaction first.',
+    );
   }
 
   return lastConnectionToken;
 };
 
 const App = () => {
-
   return (
-    <Provider store={store}>
-      <SafeAreaProvider>
-        <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
-          <StripeTerminalProvider logLevel="verbose" tokenProvider={tokenProvider}>
-            <NavigationContainer ref={navigationRef}>
-              <Stack.Navigator
-                initialRouteName={STACK_NAVIGATOR.SHOPPING_CART_SCREEN}
-                screenOptions={{ headerShown: false }}
-              >
-                <Stack.Screen
-                  name={STACK_NAVIGATOR.SHOPPING_CART_SCREEN}
-                  component={ShoppingCartScreen}
-                />
-                <Stack.Screen
-                  name={STACK_NAVIGATOR.PAYMENT_COMPLETED_SCREEN}
-                  component={PaymentCompletedScreen}
-                />
-              </Stack.Navigator>
-            </NavigationContainer>
-          </StripeTerminalProvider>
-        </SafeAreaView>
-      </SafeAreaProvider>
-    </Provider>
+    <SafeAreaProvider>
+      <SafeAreaView edges={['top', 'bottom']} style={styles.container}>
+        <StripeTerminalProvider
+          logLevel="verbose"
+          tokenProvider={tokenProvider}
+        >
+          <ShoppingCartScreen />
+        </StripeTerminalProvider>
+      </SafeAreaView>
+    </SafeAreaProvider>
   );
 };
 
 export default App;
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: "fff" },
+  container: { flex: 1, backgroundColor: 'fff' },
 });

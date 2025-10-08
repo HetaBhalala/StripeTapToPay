@@ -51,5 +51,22 @@
 	</array>
 	<key>UIViewControllerBasedStatusBarAppearance</key>
 	<false/>
+
+		<!-- Location Permission -->
+    <key>NSLocationWhenInUseUsageDescription</key>
+    <string>Location access is required to accept payments.</string>
+    
+    <!-- Bluetooth Permissions -->
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>This app uses Bluetooth to connect to supported card readers.</string>
+    
+    <key>NSBluetoothPeripheralUsageDescription</key>
+    <string>Connecting to supported card readers requires Bluetooth access.</string>
+    
+    <!-- Background Modes -->
+    <key>UIBackgroundModes</key>
+    <array>
+        <string>bluetooth-central</string>
+    </array>
 </dict>
 </plist>
