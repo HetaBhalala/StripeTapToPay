@@ -1,17 +1,14 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { StyleSheet } from 'react-native';
 import { Provider } from 'react-redux';
 import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
 import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { StripeTerminalProvider } from '@stripe/stripe-terminal-react-native';
-
 import { store } from './src/redux/store';
 import navigationRef from './src/hooks/navigationRef';
 import { STACK_NAVIGATOR } from './src/constants/route';
 import { AppStackParamList } from './src/types/navigation';
-
-
 import ShoppingCartScreen from './src/screen/ShoppingCart/ShoppingCartScreen';
 import PaymentCompletedScreen from './src/screen/PaymentCompleted/PaymentCompletedScreen';
 
@@ -43,15 +40,6 @@ const tokenProvider = async (): Promise<string> => {
 };
 
 const App = () => {
-  const [initialRoute, setInitialRoute] = useState<keyof AppStackParamList | null>(null);
-
-  // Check login token to set initial route
-  useEffect(() => {
-    setInitialRoute(STACK_NAVIGATOR.SHOPPING_CART_SCREEN);
-  }, []);
-
-  // Wait until we know the initial route
-  if (!initialRoute) return null;
 
   return (
     <Provider store={store}>
@@ -60,7 +48,7 @@ const App = () => {
           <StripeTerminalProvider logLevel="verbose" tokenProvider={tokenProvider}>
             <NavigationContainer ref={navigationRef}>
               <Stack.Navigator
-                initialRouteName={initialRoute}
+                initialRouteName={STACK_NAVIGATOR.SHOPPING_CART_SCREEN}
               >
                 <Stack.Screen
                   name={STACK_NAVIGATOR.SHOPPING_CART_SCREEN}
