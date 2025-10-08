@@ -10,10 +10,14 @@ export const styles = StyleSheet.create({
     titleText: {
         textAlign: "center",
         paddingVertical: 20,
+        fontSize: 24,
+        fontWeight: "bold",
     },
     subtitleText: {
         textAlign: "center",
         marginBottom: 20,
         lineHeight: 20,
+        fontSize: 16,
+        color: "#555",
     }
 });

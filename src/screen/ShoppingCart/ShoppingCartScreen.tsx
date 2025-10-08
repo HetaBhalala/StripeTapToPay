@@ -12,14 +12,12 @@ const ShoppingCartScreen: FC = () => {
 
     return (
         <View style={styles.container}>
-
             <View style={styles.chargeButton}>
                 <TouchableOpacity
-                    onPress={() => {
-                        handleChargeTap();
-                    }}
+                    style={styles.tapToPayButton}
+                    onPress={handleChargeTap}
                 >
-                    <Text>Tap To Pay</Text>
+                    <Text style={styles.buttonText}>Tap To Pay</Text>
                 </TouchableOpacity>
             </View>
         </View>
