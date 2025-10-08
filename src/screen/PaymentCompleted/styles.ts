@@ -12,6 +12,7 @@ export const styles = StyleSheet.create({
         paddingVertical: 20,
         fontSize: 24,
         fontWeight: "bold",
+        color: "green",
     },
     subtitleText: {
         textAlign: "center",

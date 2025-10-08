@@ -49,6 +49,7 @@ const App = () => {
             <NavigationContainer ref={navigationRef}>
               <Stack.Navigator
                 initialRouteName={STACK_NAVIGATOR.SHOPPING_CART_SCREEN}
+                screenOptions={{ headerShown: false }}
               >
                 <Stack.Screen
                   name={STACK_NAVIGATOR.SHOPPING_CART_SCREEN}
